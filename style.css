@@ -57,6 +57,114 @@ h1 {
   width: min(94vw, 960px);
 }
 
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+/* navpična črta v sredini */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(-50%);
+}
+
+/* ena kartica = polovica širine */
+.item {
+  position: relative;
+  width: 50%;
+  padding: 0 40px 60px;
+  box-sizing: border-box;
+}
+
+/* lihe levo, sode desno */
+.item:nth-child(odd)  { left: 0; text-align: right; }
+.item:nth-child(even) { left: 50%; }
+
+/* pika na črti */
+.item::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+.item:nth-child(odd)::after  { right: -7px; }
+.item:nth-child(even)::after { left: -7px; }
+
+/* slike */
+.photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.item:nth-child(odd) .photos { justify-content: flex-end; }
+
+.photos img {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 3, 20, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  cursor: zoom-out;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 90vh;
+  border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+  .timeline::before {
+    left: 20px;
+  }
+
+  .item,
+  .item:nth-child(odd),
+  .item:nth-child(even) {
+    width: 100%;
+    left: 0;
+    padding: 0 0 50px 40px;
+    text-align: left;
+  }
+
+  .item:nth-child(odd)::after,
+  .item:nth-child(even)::after {
+    left: -7px;
+    right: auto;
+  }
+
+  .item:nth-child(odd) .photos {
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 700px) {
   .counter {
     grid-template-columns: repeat(3, 1fr);
