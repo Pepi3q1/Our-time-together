@@ -158,3 +158,18 @@ lightbox.addEventListener('click', () => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') lightbox.classList.remove('open');
 });
+
+document.querySelectorAll('.section-toggle').forEach(btn => {
+  const wrap = document.getElementById(btn.dataset.target);
+  const label = btn.dataset.label;
+
+  btn.addEventListener('click', () => {
+    const isOpen = wrap.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen);
+    btn.textContent = isOpen ? 'Hide' : label;
+
+    if (!isOpen) {
+      btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+});

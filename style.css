@@ -140,6 +140,116 @@ h1 {
   border-radius: 12px;
 }
 
+.facts {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 0 20px;
+}
+
+.facts h2,
+.facts-intro {
+  text-align: center;
+}
+
+.facts-intro {
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.fact {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.fact summary {
+  gap: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.fact summary::-webkit-details-marker {
+  display: none;
+}
+
+.fact summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.fact[open] summary::after {
+  content: "–";
+}
+
+.fact[open] {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.fact p {
+  margin-top: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.section-toggle {
+  display: block;
+  margin: 40px auto;
+  padding: 14px 32px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  color: inherit;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s;
+}
+
+.timeline-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.section-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 1.2s ease, opacity 1.2s ease;
+}
+
+.section-wrap.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.section-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
 @media (max-width: 700px) {
   .timeline::before {
     left: 20px;
