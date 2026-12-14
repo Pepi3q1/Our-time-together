@@ -173,3 +173,15 @@ document.querySelectorAll('.section-toggle').forEach(btn => {
     }
   });
 });
+
+document.querySelectorAll('.section-close').forEach(btn => {
+  const wrap = document.getElementById(btn.dataset.target);
+  const opener = document.querySelector(`.section-toggle[data-target="${btn.dataset.target}"]`);
+
+  btn.addEventListener('click', () => {
+    wrap.classList.remove('open');
+    opener.setAttribute('aria-expanded', false);
+    opener.textContent = opener.dataset.label;
+    opener.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
