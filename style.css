@@ -250,6 +250,13 @@ h1 {
   min-height: 0;
 }
 
+.photos video {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
 @media (max-width: 700px) {
   .timeline::before {
     left: 20px;
