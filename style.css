@@ -279,6 +279,13 @@ h1 {
   background: rgba(255, 255, 255, 0.12);
 }
 
+.letters .fact p {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
 @media (max-width: 700px) {
   .timeline::before {
     left: 20px;
